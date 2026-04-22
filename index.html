@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESSENCE - 高端香氛品牌</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: transparent;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar.scrolled .logo {
+            color: #333;
+        }
+
+        .navbar.scrolled .nav-links a {
+            color: #666;
+        }
+
+        .navbar.scrolled .nav-links a:hover {
+            color: #000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        /* 英雄区域 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: #ffffff;
+            line-height: 1.8;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: #333;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: #333;
+        }
+
+        /* 品牌故事 */
+        .brand-story {
+            padding: 120px 0;
+            background-color: #ffffff;
+        }
+
+        .brand-story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .brand-story-text h2 {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .brand-story-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .brand-story-image {
+            position: relative;
+        }
+
+        .brand-story-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* 产品展示 */
+        .product-showcase {
+            padding: 120px 0;
+            background-color: #f9f9f9;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .section-title p {
+            font-size: 16px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 30px;
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .product-info p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: 300;
+            color: #333;
+            letter-spacing: 1px;
+        }
+
+        /* 香氛系列 */
+        .fragrance-collection {
+            padding: 120px 0;
+            background-color: #ffffff;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0;
+        }
+
+        .collection-item {
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .collection-item:nth-child(odd) {
+            background-color: #f9f9f9;
+        }
+
+        .collection-item:nth-child(even) {
+            background-color: #f0f0f0;
+        }
+
+        .collection-content {
+            text-align: center;
+            padding: 0 40px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .collection-content h3 {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .collection-content p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .collection-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.1;
+        }
+
+        .collection-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 品牌理念 */
+        .brand-philosophy {
+            padding: 120px 0;
+            background-color: #f9f9f9;
+        }
+
+        .philosophy-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .philosophy-content h2 {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .philosophy-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        /* 订阅区域 */
+        .subscription {
+            padding: 120px 0;
+            background-color: #ffffff;
+            text-align: center;
+        }
+
+        .subscription-content h2 {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .subscription-content p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .subscription-form {
+            display: flex;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .subscription-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            letter-spacing: 1px;
+            outline: none;
+        }
+
+        .subscription-form button {
+            padding: 15px 30px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .subscription-form button:hover {
+            background-color: #555;
+        }
+
+        /* 页脚 */
+        .footer {
+            background-color: #f9f9f9;
+            color: #666;
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-section h4 {
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul li a {
+            text-decoration: none;
+            color: #666;
+            font-size: 13px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #333;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #333;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            padding-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #999;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .brand-story-content,
+            .collection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .brand-story,
+            .product-showcase,
+            .fragrance-collection,
+            .brand-philosophy,
+            .subscription {
+                padding: 80px 0;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="logo">ESSENCE</a>
+                <ul class="nav-links">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#story">品牌故事</a></li>
+                    <li><a href="#products">产品系列</a></li>
+                    <li><a href="#collection">香氛系列</a></li>
+                    <li><a href="#philosophy">品牌理念</a></li>
+                    <li><a href="#contact">联系我们</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="video/S1.mp4" type="video/mp4">
+            您的浏览器不支持视频播放
+        </video>
+        <div class="hero-content">
+            <h1>ESSENCE</h1>
+            <p>法式奢华香氛，艺术与感官的完美融合</p>
+            <a href="#products" class="btn">探索系列</a>
+        </div>
+    </section>
+
+    <!-- 品牌故事 -->
+    <section id="story" class="brand-story">
+        <div class="container">
+            <div class="brand-story-content">
+                <div class="brand-story-text">
+                    <h2>品牌故事</h2>
+                    <p>ESSENCE 诞生于法国巴黎的艺术区，由著名调香师 Claire Laurent 创立。我们致力于将传统调香工艺与现代艺术美学相结合，创造出独特而富有情感的香氛作品。</p>
+                    <p>每一款香氛都是一个故事，一段旅程，通过精心挑选的香料和独特的调配工艺，我们试图捕捉那些难以言喻的情感瞬间，将它们转化为可以佩戴的艺术。</p>
+                    <p>我们相信，香氛不仅仅是一种气味，更是一种生活方式的表达，一种艺术的体现。每一次呼吸，都是与艺术的对话，与自我的相遇。</p>
+                </div>
+                <div class="brand-story-image">
+                    <img src="图片/图5.png" alt="品牌故事">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品展示 -->
+    <section id="products" class="product-showcase">
+        <div class="container">
+            <div class="section-title">
+                <h2>明星产品</h2>
+                <p>每一款香氛都是我们对艺术和美学的诠释，精心调配的香料组合，为您带来独特的感官体验</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="图片/图2.png" alt="产品1">
+                    </div>
+                    <div class="product-info">
+                        <h3>La Rose</h3>
+                        <p>优雅的玫瑰香调，融合了保加利亚玫瑰和大马士革玫瑰的精华，配以少量的木质调，营造出浪漫而神秘的氛围。</p>
+                        <div class="product-price">¥1,280</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="图片/图3.png" alt="产品2">
+                    </div>
+                    <div class="product-info">
+                        <h3>Lumiere</h3>
+                        <p>清新花香调，前调是佛手柑和柠檬，中调是茉莉和铃兰，后调是白麝香和雪松，带来明亮而优雅的感受。</p>
+                        <div class="product-price">¥1,180</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="图片/图4.png" alt="产品3">
+                    </div>
+                    <div class="product-info">
+                        <h3>Oud</h3>
+                        <p>神秘的乌木香调，融合了印度乌木和沉香，配以琥珀和香草，营造出深沉而奢华的氛围。</p>
+                        <div class="product-price">¥1,580</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 香氛系列 -->
+    <section id="collection" class="fragrance-collection">
+        <div class="collection-grid">
+            <div class="collection-item">
+                <div class="collection-content">
+                    <h3>经典系列</h3>
+                    <p>ESSENCE 的经典系列，包含了我们最具代表性的香氛作品，每一款都体现了品牌的核心价值和艺术理念。</p>
+                    <a href="#" class="btn">了解更多</a>
+                </div>
+                <div class="collection-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20perfume%20bottles%20in%20classic%20design%2C%20neutral%20background%2C%20minimalist%20style&image_size=landscape_16_9" alt="经典系列">
+                </div>
+            </div>
+            <div class="collection-item">
+                <div class="collection-content">
+                    <h3>限定系列</h3>
+                    <p>ESSENCE 的限定系列，每一款都是季节性的特别创作，融合了当下的艺术趋势和灵感，为您带来独特的香氛体验。</p>
+                    <a href="#" class="btn">了解更多</a>
+                </div>
+                <div class="collection-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=exclusive%20perfume%20bottles%20in%20limited%20edition%20design%2C%20neutral%20background%2C%20minimalist%20style&image_size=landscape_16_9" alt="限定系列">
+                </div>
+            </div>
+            <div class="collection-item">
+                <div class="collection-content">
+                    <h3>私人定制</h3>
+                    <p>ESSENCE 的私人定制服务，根据您的个人喜好和气质，为您量身打造独一无二的专属香氛，展现您的独特个性。</p>
+                    <a href="#" class="btn">了解更多</a>
+                </div>
+                <div class="collection-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=personalized%20perfume%20bottles%20with%20custom%20design%2C%20neutral%20background%2C%20minimalist%20style&image_size=landscape_16_9" alt="私人定制">
+                </div>
+            </div>
+            <div class="collection-item">
+                <div class="collection-content">
+                    <h3>家居香氛</h3>
+                    <p>ESSENCE 的家居香氛系列，为您的生活空间带来优雅的气息，通过香薰蜡烛、扩香器等产品，营造出舒适而精致的居家环境。</p>
+                    <a href="#" class="btn">了解更多</a>
+                </div>
+                <div class="collection-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=home%20fragrance%20products%20including%20candles%20and%20diffusers%2C%20neutral%20background%2C%20minimalist%20style&image_size=landscape_16_9" alt="家居香氛">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌理念 -->
+    <section id="philosophy" class="brand-philosophy">
+        <div class="container">
+            <div class="philosophy-content">
+                <h2>品牌理念</h2>
+                <p>ESSENCE 坚信，香氛是一种艺术形式，一种情感的表达。我们致力于通过精心调配的香氛，为人们带来独特的感官体验，激发他们的情感共鸣。</p>
+                <p>我们注重每一个细节，从香料的选择到包装的设计，都体现了我们对品质和美学的追求。我们相信，真正的奢华不是张扬的炫耀，而是内在的精致和优雅。</p>
+                <p>ESSENCE 不仅是一个香氛品牌，更是一种生活态度的象征，代表着对美好生活的向往和对艺术的追求。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 订阅区域 -->
+    <section id="contact" class="subscription">
+        <div class="container">
+            <div class="subscription-content">
+                <h2>订阅我们</h2>
+                <p>订阅 ESSENCE 的通讯，了解最新的产品信息、限量系列和品牌活动</p>
+                <form class="subscription-form">
+                    <input type="email" placeholder="您的邮箱地址" required>
+                    <button type="submit">订阅</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ESSENCE</h4>
+                    <p style="font-size: 13px; line-height: 1.6; color: #666;">法式奢华香氛品牌，致力于创造独特而富有情感的香氛作品，将艺术与感官完美融合。</p>
+                </div>
+                <div class="footer-section">
+                    <h4>产品</h4>
+                    <ul>
+                        <li><a href="#">经典系列</a></li>
+                        <li><a href="#">限定系列</a></li>
+                        <li><a href="#">私人定制</a></li>
+                        <li><a href="#">家居香氛</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <ul>
+                        <li><a href="#">品牌故事</a></li>
+                        <li><a href="#">品牌理念</a></li>
+                        <li><a href="#">调香师</a></li>
+                        <li><a href="#">店铺地址</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>联系我们</h4>
+                    <ul>
+                        <li><a href="#">客户服务</a></li>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                        <li><a href="#">使用条款</a></li>
+                    </ul>
+                    <div class="social-links" style="margin-top: 20px;">
+                        <a href="#">微信</a>
+                        <a href="#">微博</a>
+                        <a href="#">小红书</a>
+                        <a href="#">抖音</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ESSENCE. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+                navbar.style.padding = '15px 0';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.05)';
+            } else {
+                navbar.classList.remove('scrolled');
+                navbar.style.padding = '20px 0';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // 订阅表单提交
+        document.querySelector('.subscription-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            alert('感谢您的订阅！我们会定期向您发送最新的产品信息和活动通知。');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
